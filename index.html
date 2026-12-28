@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreeDC — визуальное программирование Arduino, ESP и STM32</title>
+<meta name="description" content="Бесплатная среда для Windows. Собирайте программы из функциональных блоков, проверяйте схемы в симуляторе и загружайте их в микроконтроллер. Скачайте FreeDC и примеры проектов.">
+<meta name="theme-color" content="#070b0f">
+<link rel="icon" href="assets/freedc.png">
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7a5.6 5.6 0 0 0-8.5.7 5.6 5.6 0 0 0-8.5-.7C-1 10.6 5 16.4 12 21c7-4.6 13-10.4 8.5-15.3Z"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="nodes" viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1.2"/><rect x="16" y="2" width="6" height="6" rx="1.2"/><rect x="16" y="16" width="6" height="6" rx="1.2"/><path d="M8 12h2a2 2 0 0 0 2-2V7q0-2 2-2h2m-8 7h2a2 2 0 0 1 2 2v3q0 2 2 2h2"/></symbol>
+<symbol id="scope" viewBox="0 0 24 24"><rect x="1.5" y="3" width="21" height="15" rx="2.5"/><path d="M8 21h8m-4-3v3M5 11h3l2-4 3.5 7 2-4H19"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2.5"/><path d="M2 8h20M6 5.5h.2m3 0h.2M6 12h4v5H6zm8 0h4m-4 4h4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="pulse" viewBox="0 0 36 20"><path d="M1 14h7V4h10v10h10V4h7"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/freedc.png" width="42" height="42" alt=""><span>Free<b>DC</b></span></a>
+<nav id="links" aria-label="Основное меню"><a href="#features">Возможности</a><a href="#cyd">CYD</a><a href="#connections">Связь</a><a href="#boards">Платы</a><a href="#examples">Примеры</a><a href="#guide">Первый запуск</a></nav>
+<button class="btn donate" data-support><svg><use href="#heart"/></svg>Поддержать</button>
+<button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div class="copy">
+<a class="version" href="https://github.com/anthonyalekseev17-dev/FreeDC/releases/tag/v1.1.4" target="_blank" rel="noopener"><svg><use href="#pulse"/></svg>FreeDC 1.1.4</a>
+<h1>Программируйте<br>платы <em>без кода</em></h1>
+<p>Бесплатная среда визуального программирования для Arduino, ESP и STM32. Собирайте схемы из блоков, проверяйте логику и загружайте программу на плату.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/anthonyalekseev17-dev/FreeDC/releases/download/v1.1.4/FreeDC_WinUI.zip"><svg><use href="#win"/></svg>Скачать FreeDC</a>
+<a class="btn" href="#examples"><svg><use href="#play"/></svg>Как это работает</a></div>
+<div class="facts">Windows 10 / 11 x64 <i></i> ZIP, 146 МБ <i></i> Без регистрации</div>
+</div>
+<figure class="hero-editor" aria-label="Анимированная схема FreeDC с бегущими импульсами и мигающим выходом.">
+<div class="editor-top"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">Мигающий диод.fbd</span><span class="editor-chip">ESP32</span></div>
+<div class="editor-canvas">
+<svg class="hero-circuit" viewBox="0 0 580 330" role="group" aria-labelledby="hero-scheme-title hero-scheme-description">
+<title id="hero-scheme-title">Автоматическая анимация схемы мигающего светодиода</title>
+<desc id="hero-scheme-description">Вход DI на пине 18 включён. Светящиеся импульсы бегут по соединениям, а блок Blink_1 переключает выход DO на пине 2 каждые полсекунды.</desc>
+<path class="hero-wire wire-input" d="M108 119h18c66 0 30 63 98 63h11"/>
+<path class="hero-wire wire-output" d="M385 182h27c63 0 31 88 98 88h13"/>
+<path class="hero-wire-highlight wire-input" d="M108 119h18c66 0 30 63 98 63h11"/>
+<path class="hero-wire-highlight wire-output" d="M385 182h27c63 0 31 88 98 88h13"/>
+<g class="hero-input" aria-label="Вход DI, пин 18, включён">
+  <rect x="22" y="80" width="86" height="78" rx="10" class="hero-input-body"/>
+  <text x="65" y="114" class="hero-label">DI</text><text x="65" y="137" class="hero-pin-number">PIN 18</text>
+</g>
+<rect x="235" y="112" width="150" height="140" rx="17" class="hero-function"/>
+<path d="M235 154h150" class="hero-divider"/>
+<text x="310" y="142" class="hero-label hero-function-title">Blink_1</text>
+<text x="256" y="202" class="hero-pin-label">IN</text><text x="364" y="202" text-anchor="end" class="hero-pin-label">Q</text>
+<text x="310" y="231" class="hero-timing">500/500 ms</text>
+<rect x="484" y="232" width="84" height="72" rx="10" class="hero-output"/>
+<text x="526" y="263" class="hero-label">DO</text><text x="526" y="284" class="hero-pin-number">PIN 2</text>
+<circle cx="126" cy="104" r="13" class="hero-value value-input"/><text x="126" y="109" class="hero-value-label input-value-label">0</text>
+<circle cx="437" cy="203" r="13" class="hero-value value-output"/><text x="437" y="208" class="hero-value-label output-value-label">0</text>
+<circle cx="468" cy="259" r="13" class="hero-value value-output"/><text x="468" y="264" class="hero-value-label output-value-label">0</text>
+<circle class="hero-particle input-particle" r="6"><animateMotion dur="1.05s" repeatCount="indefinite" path="M108 119h18c66 0 30 63 98 63h11"/></circle>
+<circle class="hero-particle input-particle" r="6"><animateMotion dur="1.05s" repeatCount="indefinite" path="M108 119h18c66 0 30 63 98 63h11"/></circle>
+<circle class="hero-particle output-particle" r="6"><animateMotion dur="1.05s" repeatCount="indefinite" path="M385 182h27c63 0 31 88 98 88h13"/></circle>
+<circle class="hero-particle output-particle" r="6"><animateMotion dur="1.05s" repeatCount="indefinite" path="M385 182h27c63 0 31 88 98 88h13"/></circle>
+</svg>
+</div>
+<figcaption><span class="hero-hint">Импульсы идут по схеме. Blink_1 переключает выход каждые 500 мс.</span><span class="editor-online"><i></i><span>Схема работает</span></span></figcaption>
+</figure></div></section>
+<section class="wrap features" id="features">
+<h2>Возможности FreeDC</h2>
+<div class="cards">
+<article><svg><use href="#nodes"/></svg><h3>Редактор блоков</h3><p>Соединяйте датчики, таймеры и выходы на схеме. Повторяющиеся цепочки сохраняйте как макросы.</p></article>
+<article><svg><use href="#scope"/></svg><h3>Симуляция схем</h3><p>Меняйте входные сигналы и наблюдайте за выходами ещё до подключения платы.</p></article>
+<article><svg><use href="#chip"/></svg><h3>Онлайн-отладка</h3><p>Следите за сигналами и значениями переменных прямо на схеме, пока программа работает на плате.</p></article>
+<article><svg><use href="#screen"/></svg><h3>Редактор экранов</h3><p>Соберите экран CYD 320×240 из текста, кнопок, переключателей, индикаторов и ползунков.</p></article>
+</div></section>
+<section class="wrap cyd-showcase" id="cyd" aria-labelledby="cyd-title">
+<div class="cyd-heading">
+<span class="cyd-kicker">CYD <i></i> 320 × 240</span>
+<h2 id="cyd-title">Макет экрана CYD в FreeDC</h2>
+<p>Слева видно, как переключатель и ползунок расставлены на поле редактора. Справа те же элементы показаны на экране платы и двигаются автоматически.</p>
+</div>
+<div class="cyd-presentation">
+<figure class="cyd-editor-card">
+<figcaption><span>Редактор FreeDC</span><span>Рабочее поле · 320 × 240</span></figcaption>
+<img src="assets/cyd-editor-background.png" alt="Полное окно редактора экранов FreeDC. На поле CYD размещены переключатель и ползунок." loading="lazy">
+</figure>
+<figure class="cyd-device-card">
+<figcaption><span>Экран платы CYD</span><span>Автодемонстрация</span></figcaption>
+<div class="cyd-hardware">
+<img src="assets/cyd-board-reference.png" alt="Плата CYD с цветным экраном и жёлтой печатной платой" loading="lazy">
+<div class="cyd-live-screen" role="img" aria-label="На экране CYD автоматически двигаются переключатель и ползунок">
+<span class="cyd-live-toggle"><i></i></span>
+<span class="cyd-live-slider"><i></i><b></b></span>
+</div>
+</div>
+</figure>
+</div>
+</section>
+<section class="wrap link-section" id="connections" aria-labelledby="connections-title">
+<div class="link-heading">
+<span class="cyd-kicker">MCU Link <i></i> RS-485</span>
+<h2 id="connections-title">Панель оператора и контроллер</h2>
+<p>CYD может служить операторским экраном, а отдельная ESP32 — исполнять FBD-логику. Для связи с промышленным устройством контроллер можно подключить к ПЛК или частотному преобразователю по RS-485 через MAX485.</p>
+</div>
+<div class="link-flow" role="group" aria-label="Связь панели CYD, контроллера ESP32 и промышленного оборудования">
+<article class="link-node"><span>Операторская панель</span><strong>CYD</strong><p>Экранные кнопки, переключатели и ползунки</p></article>
+<div class="link-bridge"><span>MCU Link</span><i aria-hidden="true"></i><small>UART · Wi-Fi · Bluetooth</small></div>
+<article class="link-node controller-node"><span>Исполнительный контроллер</span><strong>ESP32</strong><p>FBD-логика и управление входами и выходами</p></article>
+<div class="link-bridge industrial-bridge"><span>MAX485</span><i aria-hidden="true"></i><small>RS-485 · Modbus RTU</small></div>
+<article class="link-node"><span>Промышленное оборудование</span><strong>ПЛК / ПЧ</strong><p>Обмен значениями регистров и катушек</p></article>
+</div>
+<div class="control-app">
+<div class="control-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></svg></div>
+<div class="control-app-copy"><span>Пульт в телефоне</span><h3>FreeDC Control</h3><p>Панель оператора для ESP32 в телефоне или планшете. Подключение по Bluetooth, Wi-Fi или USB.</p></div>
+<a class="btn control-app-link" href="https://github.com/anthonyalekseev17-dev/FreeDC-Control/releases/download/v1.4/FreeDC.Control.apk" target="_blank" rel="noopener noreferrer">Скачать APK<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div>
+<p class="link-note">Для связи с ПЛК или частотным преобразователем нужны поддержка Modbus RTU и настройки регистров конкретного устройства.</p>
+</section>
+<section class="wrap split" id="boards"><div><h2>Поддерживаемые платы</h2><p>Выберите семейство, чтобы посмотреть доступные модели.</p></div>
+<div class="board-list">
+<details open><summary>ESP32</summary><p>DOIT DEVKIT V1 / WROOM-32, CYD P3 с экраном 320×240, ESP32-S3 DevKitC-1 (N16R8), ESP32-C3 Super Mini, XIAO ESP32-C6.</p></details>
+<details><summary>Arduino</summary><p>UNO R3, Nano ATmega328P с новым или старым загрузчиком, Nano ATmega168 и Nano LGT8F328.</p></details>
+<details><summary>ESP8266</summary><p>NodeMCU и Wemos D1 mini.</p></details>
+<details><summary>STM32</summary><p>STM32F103C8T6 Blue Pill, STM32F401 и STM32F411 Black Pill.</p></details>
+</div></section>
+<section class="demo" id="examples"><div class="wrap">
+<h2>Как это работает</h2>
+<p>Попробуйте схему в браузере или скачайте проект для ESP32 и откройте его в FreeDC.</p>
+<div class="choices" role="group" aria-label="Пример проекта">
+<button aria-pressed="true">Мигающий диод</button><button aria-pressed="false">Задержка включения</button><button aria-pressed="false">Счётчик импульсов</button>
+</div>
+<div class="canvas">
+<svg class="circuit" role="img" aria-label="Схема FreeDC"></svg>
+<div class="controls"><button id="run" class="btn primary">Запустить</button><button id="reset" class="btn" hidden>Сбросить</button></div>
+</div>
+<div class="caption"><p id="description" aria-live="polite"></p><a id="example" download class="btn" href="examples/blink-led.fbd">Скачать проект .fbd</a></div>
+</div></section>
+<section id="guide" class="wrap split">
+<div><h2>Первый запуск</h2><p>Начните с мигающего светодиода. Сначала проверьте схему в симуляторе FreeDC. Для этого плата не понадобится.</p>
+<a class="btn" href="#examples"><svg><use href="#play"/></svg>Посмотреть примеры</a></div>
+<div class="instructions">
+<h3>Распакуйте архив</h3><p>Извлеките файлы в отдельную папку и запустите FreeDC. Для работы понадобится Windows 10 или 11, 64 бита.</p>
+<h3>Откройте пример</h3><p>Скачайте файл .fbd из раздела «Примеры». Откройте его в FreeDC и проверьте схему в симуляторе.</p>
+<h3>Подключите плату</h3><p>Выберите свою модель и проверьте назначение выводов. Подключите плату по USB, выберите COM-порт и запустите компиляцию и загрузку.</p>
+</div></section>
+<aside id="sponsor" hidden aria-label="Реклама"><div id="yandex-banner"></div></aside>
+<section class="wrap support"><div><h2>Поддержите FreeDC</h2><p>FreeDC можно пользоваться бесплатно. Если программа вам пригодилась, поддержите разработку разово или ежемесячно.</p></div>
+<button class="btn" data-support><svg><use href="#heart"/></svg>Поддержать проект</button></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/freedc.png" width="34" height="34" alt=""><span>Free<b>DC</b></span></a><a href="https://github.com/anthonyalekseev17-dev/FreeDC/releases" target="_blank" rel="noopener">Все версии на GitHub</a><a href="https://t.me/ac_dc_forum" target="_blank" rel="noopener">Сообщество в Telegram</a></footer>
+<dialog aria-labelledby="modal-title">
+<button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+<svg class="large"><use href="#heart"/></svg>
+<h2 id="modal-title">Поддержать FreeDC</h2>
+<p>Любая помощь добровольна. Все возможности программы доступны бесплатно.</p>
+<div class="payments" role="group" aria-label="Частота пожертвования"><button aria-pressed="true">Разово</button><button aria-pressed="false">Ежемесячно</button></div>
+<p id="payment-note" aria-live="polite"></p>
+<a class="btn primary" id="pay" target="_blank" rel="noopener noreferrer" hidden></a>
+</dialog>
+</body></html>
