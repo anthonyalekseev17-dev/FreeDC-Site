@@ -259,3 +259,41 @@ modal.onclick = e => {
   const r = modal.getBoundingClientRect();
   if (e.target === modal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) modal.close();
 };
+
+const cookieBanner = $("#cookie-banner");
+const cookieConsentKey = "freedc-cookie-consent";
+let yandexServicesLoaded = false;
+function loadYandexServices() {
+  if (yandexServicesLoaded) return;
+  yandexServicesLoaded = true;
+
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=116232812","ym");
+  window.ym(116232812,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+
+  const adContext = document.createElement("script");
+  adContext.src = "https://yandex.ru/ads/system/context.js";
+  adContext.async = true;
+  document.head.append(adContext);
+  const adPlacement = document.createElement("script");
+  adPlacement.dataset.pageId = "20763862";
+  adPlacement.src = "https://yandex.ru/ads/system/ap-loader.js";
+  adPlacement.async = true;
+  document.head.append(adPlacement);
+}
+function storeCookieChoice(choice) {
+  const yandexWasLoaded = yandexServicesLoaded;
+  try { localStorage.setItem(cookieConsentKey, choice); } catch {}
+  cookieBanner.hidden = true;
+  if (choice === "all") loadYandexServices();
+  else if (yandexWasLoaded) window.location.reload();
+}
+$("#cookie-accept").onclick = () => storeCookieChoice("all");
+$("#cookie-necessary").onclick = () => storeCookieChoice("necessary");
+$("#cookie-settings").onclick = () => {
+  cookieBanner.hidden = false;
+  $("#cookie-accept").focus();
+};
+let cookieChoice = null;
+try { cookieChoice = localStorage.getItem(cookieConsentKey); } catch {}
+if (cookieChoice === "all") loadYandexServices();
+else if (cookieChoice !== "necessary") cookieBanner.hidden = false;
