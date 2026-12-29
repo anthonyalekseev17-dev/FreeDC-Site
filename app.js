@@ -259,22 +259,3 @@ modal.onclick = e => {
   const r = modal.getBoundingClientRect();
   if (e.target === modal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) modal.close();
 };
-
-// Один встроенный баннер. При пустых настройках нет запросов в рекламную сеть.
-const blockId = settings.yandexBlockId;
-if (/^R-A-\d+-\d+$/.test(blockId) && location.protocol === "https:") {
-  const slot = $("#sponsor");
-  const loader = document.createElement("script");
-  loader.async = true;
-  loader.src = "https://yandex.ru/ads/system/context.js";
-  window.yaContextCb = window.yaContextCb || [];
-  window.yaContextCb.push(() => {
-    slot.hidden = false;
-    window.Ya.Context.AdvManager.render({
-      blockId, renderTo: "yandex-banner", darkTheme: true,
-      onError: data => { if (data.type === "error") slot.hidden = true; },
-      onRender: data => { if (data.product) slot.classList.add("loaded"); }
-    });
-  });
-  document.head.append(loader);
-}

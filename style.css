@@ -157,9 +157,6 @@ dialog h2{font-size:1.8rem;margin-bottom:16px}
 .payments button{flex:1;padding-inline:10px}
 #pay{width:100%;margin-top:17px}
 #payment-note{font-size:.95rem}
-#sponsor{width:min(970px,88%);margin:0 auto 48px}
-#sponsor:not(.loaded){margin-bottom:0}
-#sponsor.loaded:before{content:'Реклама';display:block;font-size:.8rem;color:var(--gray);margin-bottom:6px}
 @media(max-width:1100px){
 .cards{grid-template-columns:repeat(2,1fr)}
 .wrap{width:90%}
