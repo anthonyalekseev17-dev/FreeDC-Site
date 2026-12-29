@@ -241,20 +241,19 @@ run.onclick = () => {
 };
 
 const modal = $("dialog");
-const selectPayment = choices(".payments", i => {
-  const link = i ? settings.monthly : settings.oneTime;
+function updatePaymentLink() {
+  const link = settings.oneTime;
   const pay = $("#pay");
   pay.hidden = true;
   pay.removeAttribute("href");
-  const kind = i ? "Ежемесячные пожертвования" : "Разовые пожертвования";
-  $("#payment-note").textContent = kind + " пока не подключены. Спасибо за желание помочь!";
+  $("#payment-note").textContent = "Ссылка на пожертвование пока не подключена. Спасибо за желание помочь!";
   if (!link || !URL.canParse(link) || new URL(link).protocol !== "https:") return;
   pay.href = link;
-  pay.textContent = i ? "Оформить подписку" : "Пожертвовать разово";
+  pay.textContent = "Пожертвовать разово";
   pay.hidden = false;
-  $("#payment-note").textContent = i ? "Условия ежемесячных списаний и отмены подписки уточните на странице сервиса перед оплатой." : "Разовый перевод без подписки. Оплата пройдёт на странице сервиса.";
-});
-all("[data-support]").forEach(b => b.onclick = () => { selectPayment(0); modal.showModal(); });
+  $("#payment-note").textContent = "Разовый перевод без подписки. Оплата пройдёт на странице сервиса.";
+}
+all("[data-support]").forEach(b => b.onclick = () => { updatePaymentLink(); modal.showModal(); });
 $(".close").onclick = () => modal.close();
 modal.onclick = e => {
   const r = modal.getBoundingClientRect();
